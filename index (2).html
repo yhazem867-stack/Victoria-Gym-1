@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VICTORIA GYM - نظام الإدارة (حماية بباسورد + تواريخ يدوية)</title>
+<link href="manifest.webmanifest" rel="manifest"/>
+<meta content="#0f1115" name="theme-color"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&amp;family=Poppins:wght@300;400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+<style>
+    :root{--bg:#0f1115;--panel:#151922;--panel-2:#10141b;--border:#222733;--accent:#f39c12;--accent-2:#ffb84d;--text:#e9eef6;--muted:#a7b0c0;--danger:#ef4444;--shadow:0 8px 24px rgba(0,0,0,.35);--radius:16px}
+    *{box-sizing:border-box}html,body{height:100%}body{font-family:"Cairo","Poppins",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(1200px 800px at 85% -10%,rgba(243,156,18,.09),transparent 60%),var(--bg);color:var(--text);margin:0}
+    .app{display:flex;min-height:100%}.sidebar{width:270px;background:linear-gradient(180deg,#11141a,#0e1218);border-left:1px solid var(--border);padding:20px;position:sticky;top:0;height:100vh;overflow-y:auto}.content{flex:1;padding:24px;max-width:1200px;margin-inline:auto}
+    .brand{display:flex;align-items:center;gap:12px;margin-bottom:10px}.brand img{width:40px;height:40px;border-radius:12px}.brand h2{margin:0;font-size:20px;letter-spacing:.5px}.muted{color:var(--muted);font-size:12px;margin:2px 0 14px}
+    .nav a{display:flex;align-items:center;gap:10px;padding:12px 14px;margin:6px 0;text-decoration:none;color:var(--text);background:var(--panel-2);border:1px solid var(--border);border-radius:12px;transition:transform .12s ease,background .2s ease,border-color .2s ease}.nav a i{width:18px;text-align:center;opacity:.9}.nav a:hover{transform:translateX(-2px);border-color:#2f3747}.nav a.active{background:linear-gradient(180deg,var(--accent),var(--accent-2));color:#111;font-weight:700;border-color:transparent}
+    h1{font-size:22px;margin:0 0 14px;color:var(--accent-2);display:flex;align-items:center;gap:10px}.bullet{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 6px rgba(243,156,18,.12)}h2{font-size:18px;margin:16px 0 8px;color:var(--accent)}
+    .section{display:none}.section.active{display:block}.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1 1 220px}
+    input,select,button{padding:12px;border-radius:12px;border:1px solid var(--border);background:#0d1117;color:var(--text);outline:none;transition:border-color .2s,box-shadow .2s}input:focus,select:focus{border-color:#364155;box-shadow:0 0 0 4px rgba(54,65,85,.25)}
+    .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}button{cursor:pointer;font-weight:700;background:var(--accent);color:#111;border:none}button.secondary{background:var(--panel);color:var(--text);border:1px solid var(--border)}button.danger{background:var(--danger);color:#fff}
+    .stats{display:flex;gap:10px;flex-wrap:wrap}.stat{background:linear-gradient(180deg,#121722,#0f141d);border:1px solid var(--border);padding:12px 14px;border-radius:14px;min-width:180px;box-shadow:var(--shadow)}
+    .table-wrapper{margin-top:12px;max-height:420px;overflow:auto;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}table{width:100%;border-collapse:separate;border-spacing:0}
+    thead th{position:sticky;top:0;background:#121722;color:#cbd5e1;font-weight:700;text-align:center;padding:12px;border-bottom:1px solid var(--border)}
+    tbody td{text-align:center;padding:12px;border-bottom:1px solid #1b2130}tbody tr:nth-child(odd){background:rgba(255,255,255,.02)}tbody tr:hover{background:rgba(243,156,18,.06)}
+    .table-btn{padding:8px 10px;border-radius:10px;margin:0 2px;border:1px solid #2c3444;background:#0e131b;color:#dbe4f0;cursor:pointer;transition:transform .1s,background .2s}.table-btn:hover{transform:translateY(-1px);background:#121a25}.table-btn.danger{border-color:#3a1f23;background:#1a0f12;color:#fecaca}.table-btn.danger:hover{background:#241317}
+    .footer{margin-top:26px;font-size:12px;color:var(--muted)}.hint{font-size:12px;color:var(--muted);margin-top:8px}
+    @media (max-width:980px){.sidebar{position:fixed;inset-inline-end:0;inset-block-start:0;height:auto;width:100%;z-index:20;border-left:none;border-bottom:1px solid var(--border)}.nav{display:flex;overflow:auto;gap:8px;padding-bottom:8px}.nav a{white-space:nowrap}.content{margin-top:92px;padding:16px}}
+
+    /* Login overlay */
+    .login-overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(1000px 600px at 50% -10%,rgba(243,156,18,.12),transparent 50%),rgba(5,7,10,.92);z-index:9999}
+    .login-card{background:linear-gradient(180deg,#121722,#0f141d);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);padding:22px;min-width:300px;max-width:90vw}
+    .login-card h3{margin:0 0 10px;color:var(--accent-2);font-size:20px}
+    .login-card p{margin:0 0 14px;color:var(--muted);font-size:13px}
+    .login-actions{display:flex;gap:8px;margin-top:10px}
+  </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js">
+    // ======= المشاية العادية =======
+    (function(){
+      const durationSelect = document.getElementById('treadmillNormalDuration');
+      const priceInput = document.getElementById('treadmillNormalPrice');
+      if (durationSelect) {
+        durationSelect.addEventListener('change', ()=>{
+          const price = durationSelect.options[durationSelect.selectedIndex]?.dataset?.price;
+          if (price) priceInput.value = price;
+        });
+      }
+      const btn = document.getElementById('addTreadmillNormalBtn');
+      if (btn) btn.addEventListener('click', addTreadmillNormalRecord);
+
+      function addTreadmillNormalRecord(){
+        const name = document.getElementById('treadmillNormalName').value.trim();
+        const dateInput = document.getElementById('treadmillNormalDate').value;
+        const duration = document.getElementById('treadmillNormalDuration').value;
+        const price = parseFloat(document.getElementById('treadmillNormalPrice').value);
+
+        if(!name||!dateInput||!duration||!price){alert('من فضلك أدخل كل البيانات (الاسم، التاريخ، المدة، السعر).');return;}
+
+        const date=new Date(dateInput);
+        treadmillNormalRecords.push({date:date.toISOString(),name,duration:Number(duration),price:Number(price)});
+        save(LS_KEYS.treadmillNormal,treadmillNormalRecords);
+        renderTreadmillNormalTable();
+
+        document.getElementById('treadmillNormalName').value='';
+        document.getElementById('treadmillNormalDate').value='';
+        document.getElementById('treadmillNormalDuration').selectedIndex=0;
+        document.getElementById('treadmillNormalPrice').value='';
+      }
+
+      window.deleteTreadmillNormal = function(i){
+        if(!requirePassword('أدخل كلمة المرور لحذف هذا السجل:')) return;
+        if(!confirm('هل أنت متأكد من حذف هذا السجل؟'))return;
+        treadmillNormalRecords.splice(i,1);
+        save(LS_KEYS.treadmillNormal,treadmillNormalRecords);
+        renderTreadmillNormalTable();renderTreadmillNormalIncome();
+      }
+
+      window.renderTreadmillNormalTable = function(){
+        const tbody=document.querySelector('#treadmillNormalTable tbody'); if(!tbody) return;
+        tbody.innerHTML='';
+        treadmillNormalRecords.forEach((r,idx)=>{
+          const d=new Date(r.date),tr=document.createElement('tr');
+          tr.innerHTML = `<td>${d.toLocaleDateString('ar-EG')}</td><td>${r.name}</td><td>${r.duration} دقيقة</td><td>${r.price}</td>
+          <td><button class="table-btn danger" onclick="deleteTreadmillNormal(${idx})">🗑️ حذف</button></td>`;
+          tbody.appendChild(tr);
+        });
+      }
+    })();
+
+    // ======= الكونج فو =======
+    (function(){
+      const planSelect = document.getElementById('kungfuPlan');
+      const priceInput = document.getElementById('kungfuPrice');
+      if (planSelect){
+        planSelect.addEventListener('change',()=>{
+          const price = planSelect.options[planSelect.selectedIndex]?.dataset?.price;
+          if (price) priceInput.value = price;
+        });
+      }
+      const btn = document.getElementById('addKungfuBtn');
+      if (btn) btn.addEventListener('click', addKungfuRecord);
+
+      function addKungfuRecord(){
+        const name = document.getElementById('kungfuName').value.trim();
+        const dateInput = document.getElementById('kungfuDate').value;
+        const plan = document.getElementById('kungfuPlan').value;
+        const price = parseFloat(document.getElementById('kungfuPrice').value);
+
+        if(!name||!dateInput||!plan||!price){alert('أدخل الاسم، التاريخ، ونوع الحصة والسعر.');return;}
+
+        const date = new Date(dateInput);
+        const planLabel = plan==='single' ? 'حصة واحدة' : '12 حصة';
+        kungfuRecords.push({date:date.toISOString(),name,plan:planLabel,price:Number(price)});
+        save(LS_KEYS.kungfu,kungfuRecords);
+        renderKungfuTable();
+
+        document.getElementById('kungfuName').value='';
+        document.getElementById('kungfuDate').value='';
+        document.getElementById('kungfuPlan').selectedIndex=0;
+        document.getElementById('kungfuPrice').value='';
+      }
+
+      window.deleteKungfu = function(i){
+        if(!requirePassword('أدخل كلمة المرور لحذف هذا السجل:')) return;
+        if(!confirm('هل أنت متأكد من حذف هذا السجل؟'))return;
+        kungfuRecords.splice(i,1);
+        save(LS_KEYS.kungfu,kungfuRecords);
+        renderKungfuTable();renderKungfuIncome();
+      }
+
+      window.renderKungfuTable = function(){
+        const tbody=document.querySelector('#kungfuTable tbody'); if(!tbody) return;
+        tbody.innerHTML='';
+        kungfuRecords.forEach((r,idx)=>{
+          const d=new Date(r.date),tr=document.createElement('tr');
+          tr.innerHTML = `<td>${d.toLocaleDateString('ar-EG')}</td><td>${r.name}</td><td>${r.plan}</td><td>${r.price}</td>
+          <td><button class="table-btn danger" onclick="deleteKungfu(${idx})">🗑️ حذف</button></td>`;
+          tbody.appendChild(tr);
+        });
+      }
+    })();
+
+    // ======= البروتين =======
+    (function(){
+      const typeSelect = document.getElementById('proteinType');
+      const unitInput = document.getElementById('proteinUnitPrice');
+      const qtyInput = document.getElementById('proteinQty');
+      const totalInput = document.getElementById('proteinTotal');
+
+      function recalc(){
+        const qty = parseFloat(qtyInput.value||0);
+        const price = parseFloat(unitInput.value||0);
+        totalInput.value = (qty*price || 0);
+      }
+
+      if (typeSelect){
+        typeSelect.addEventListener('change',()=>{
+          const price = typeSelect.options[typeSelect.selectedIndex]?.dataset?.price;
+          if (price) unitInput.value = price;
+          recalc();
+        });
+      }
+      if (qtyInput){ qtyInput.addEventListener('input', recalc); }
+      if (unitInput){ unitInput.addEventListener('input', recalc); }
+
+      const btn = document.getElementById('addProteinBtn');
+      if (btn) btn.addEventListener('click', addProteinRecord);
+
+      function addProteinRecord(){
+        const dateInput = document.getElementById('proteinDate').value;
+        const type = document.getElementById('proteinType').value;
+        const qty = parseFloat(document.getElementById('proteinQty').value);
+        const unitPrice = parseFloat(document.getElementById('proteinUnitPrice').value);
+        const total = parseFloat(document.getElementById('proteinTotal').value);
+
+        if(!dateInput||!type||!qty||!unitPrice){alert('أدخل التاريخ، النوع، الكمية، وسعر الوحدة.');return;}
+
+        const date=new Date(dateInput);
+        proteinRecords.push({date:date.toISOString(),type,qty:Number(qty),unitPrice:Number(unitPrice),total:Number(total)});
+        save(LS_KEYS.protein,proteinRecords);
+        renderProteinTable();
+
+        document.getElementById('proteinDate').value='';
+        document.getElementById('proteinType').selectedIndex=0;
+        document.getElementById('proteinQty').value='';
+        document.getElementById('proteinUnitPrice').value='';
+        document.getElementById('proteinTotal').value='';
+      }
+
+      window.deleteProtein = function(i){
+        if(!requirePassword('أدخل كلمة المرور لحذف هذا السجل:')) return;
+        if(!confirm('هل أنت متأكد من حذف هذا السجل؟'))return;
+        proteinRecords.splice(i,1);
+        save(LS_KEYS.protein,proteinRecords);
+        renderProteinTable();renderProteinIncome();
+      }
+
+      window.renderProteinTable = function(){
+        const tbody=document.querySelector('#proteinTable tbody'); if(!tbody) return;
+        tbody.innerHTML='';
+        proteinRecords.forEach((r,idx)=>{
+          const d=new Date(r.date),tr=document.createElement('tr');
+          tr.innerHTML = `<td>${d.toLocaleDateString('ar-EG')}</td><td>${r.type}</td><td>${r.qty}</td><td>${r.unitPrice}</td><td>${r.total}</td>
+          <td><button class="table-btn danger" onclick="deleteProtein(${idx})">🗑️ حذف</button></td>`;
+          tbody.appendChild(tr);
+        });
+      }
+    })();
+
+    // ======= دخل إضافي (المشاية العادية / الكونج فو / البروتين) =======
+    function buildTreadmillNormalIncomeGrouped(){
+      const g={};treadmillNormalRecords.forEach(r=>{const d=new Date(r.date).toLocaleDateString('ar-EG');if(!g[d])g[d]={count:0,sum:0};g[d].count++;g[d].sum+=(+r.price||0)});return g;
+    }
+    function renderTreadmillNormalIncome(){
+      const tbody=document.querySelector('#treadmillNormalIncomeTable tbody'); if(!tbody) return; tbody.innerHTML=''; let total=0;
+      const g=buildTreadmillNormalIncomeGrouped();
+      sortDateKeys(Object.keys(g)).forEach(date=>{const tr=document.createElement('tr'); tr.innerHTML=`<td>${date}</td><td>${g[date].count}</td><td>${g[date].sum}</td>`; tbody.appendChild(tr); total+=g[date].sum;});
+      const totalEl = document.getElementById('totalTreadmillNormalIncome'); if (totalEl) totalEl.textContent=total;
+    }
+
+    function buildKungfuIncomeGrouped(){
+      const g={};kungfuRecords.forEach(r=>{const d=new Date(r.date).toLocaleDateString('ar-EG');if(!g[d])g[d]={count:0,sum:0};g[d].count++;g[d].sum+=(+r.price||0)});return g;
+    }
+    function renderKungfuIncome(){
+      const tbody=document.querySelector('#kungfuIncomeTable tbody'); if(!tbody) return; tbody.innerHTML=''; let total=0;
+      const g=buildKungfuIncomeGrouped();
+      sortDateKeys(Object.keys(g)).forEach(date=>{const tr=document.createElement('tr'); tr.innerHTML=`<td>${date}</td><td>${g[date].count}</td><td>${g[date].sum}</td>`; tbody.appendChild(tr); total+=g[date].sum;});
+      const totalEl = document.getElementById('totalKungfuIncome'); if (totalEl) totalEl.textContent=total;
+    }
+
+    function buildProteinIncomeGrouped(){
+      const g={};proteinRecords.forEach(r=>{const d=new Date(r.date).toLocaleDateString('ar-EG');if(!g[d])g[d]={count:0,sum:0};g[d].count++;g[d].sum+=(+r.total||0)});return g;
+    }
+    function renderProteinIncome(){
+      const tbody=document.querySelector('#proteinIncomeTable tbody'); if(!tbody) return; tbody.innerHTML=''; let total=0;
+      const g=buildProteinIncomeGrouped();
+      sortDateKeys(Object.keys(g)).forEach(date=>{const tr=document.createElement('tr'); tr.innerHTML=`<td>${date}</td><td>${g[date].count}</td><td>${g[date].sum}</td>`; tbody.appendChild(tr); total+=g[date].sum;});
+      const totalEl = document.getElementById('totalProteinIncome'); if (totalEl) totalEl.textContent=total;
+    }
+
+    // دمج ريندر الدخل اليومي لعرض الجداول الإضافية
+    (function(){
+      const originalRenderIncome = renderIncome;
+      renderIncome = function(){
+        originalRenderIncome();
+        renderTreadmillNormalIncome();
+        renderKungfuIncome();
+        renderProteinIncome();
+      }
+    })();
+
+    // ======= تصدير (PDF/Excel) للجداول الجديدة =======
+    function tableToWorkbook(tableId, sheetName){
+      const table = document.getElementById(tableId);
+      const wb = XLSX.utils.book_new();
+      const ws = XLSX.utils.table_to_sheet(table);
+      XLSX.utils.book_append_sheet(wb, ws, sheetName);
+      return wb;
+    }
+    function downloadWorkbook(wb, filename){
+      XLSX.writeFile(wb, filename);
+    }
+
+    function exportTreadmillNormalIncomeExcel(){ const wb = tableToWorkbook('treadmillNormalIncomeTable','TreadmillNormalIncome'); downloadWorkbook(wb,'treadmill_normal_income.xlsx'); }
+    function exportKungfuIncomeExcel(){ const wb = tableToWorkbook('kungfuIncomeTable','KungfuIncome'); downloadWorkbook(wb,'kungfu_income.xlsx'); }
+    function exportProteinIncomeExcel(){ const wb = tableToWorkbook('proteinIncomeTable','ProteinIncome'); downloadWorkbook(wb,'protein_income.xlsx'); }
+
+    function exportTreadmillNormalIncomePDF(){
+      const { jsPDF } = window.jspdf; const doc = new jsPDF(); doc.text("دخل المشاية العادية", 10, 10);
+      doc.autoTable && doc.autoTable({ html: '#treadmillNormalIncomeTable' }); doc.save('treadmill_normal_income.pdf');
+    }
+    function exportKungfuIncomePDF(){
+      const { jsPDF } = window.jspdf; const doc = new jsPDF(); doc.text("دخل الكونج فو", 10, 10);
+      doc.autoTable && doc.autoTable({ html: '#kungfuIncomeTable' }); doc.save('kungfu_income.pdf');
+    }
+    function exportProteinIncomePDF(){
+      const { jsPDF } = window.jspdf; const doc = new jsPDF(); doc.text("دخل البروتين", 10, 10);
+      doc.autoTable && doc.autoTable({ html: '#proteinIncomeTable' }); doc.save('protein_income.pdf');
+    }
+
+    // تهيئة الجداول الجديدة
+    renderTreadmillNormalTable();renderKungfuTable();renderProteinTable();
+
+  
+    // ======= البحث في القايمة بالأرقام =======
+    const menuSearch = document.getElementById("menuSearch");
+    if(menuSearch){
+      menuSearch.addEventListener("keydown", function(e){
+        if(e.key === "Enter"){
+          const val = parseInt(menuSearch.value.trim());
+          const links = document.querySelectorAll(".nav a[data-target]");
+          if(!isNaN(val) && val > 0 && val <= links.length){
+            links[val-1].click();
+            menuSearch.value = "";
+          } else {
+            alert("رقم غير صحيح. اختر من 1 إلى " + links.length);
+          }
+        }
+      });
+    }
+    
+    // ======= البحث في القايمة بالأرقام (مع زرار) =======
+    const menuSearchBtn = document.getElementById("menuSearchBtn");
+    const menuSearch = document.getElementById("menuSearch");
+    if(menuSearchBtn && menuSearch){
+      menuSearchBtn.addEventListener("click", function(){
+        const val = parseInt(menuSearch.value.trim());
+        const links = document.querySelectorAll(".nav a[data-target]");
+        if(!isNaN(val) && val > 0 && val <= links.length){
+          links[val-1].click();
+          menuSearch.value = "";
+        } else {
+          alert("رقم غير صحيح. اختر من 1 إلى " + links.length);
+        }
+      });
+    }
+    
+    // ======= البحث في القايمة بالأرقام (إصدار مُحسَّن) =======
+    document.addEventListener("DOMContentLoaded", function(){
+      const menuSearchBtn = document.getElementById("menuSearchBtn");
+      const menuSearch = document.getElementById("menuSearch");
+      if(menuSearchBtn && menuSearch){
+        menuSearchBtn.addEventListener("click", function(){
+          const val = parseInt(menuSearch.value.trim());
+          const links = document.querySelectorAll(".nav a[data-target]");
+          if(!isNaN(val) && val > 0 && val <= links.length){
+            links[val-1].click();
+            menuSearch.value = "";
+          } else {
+            alert("رقم غير صحيح. اختر من 1 إلى " + links.length);
+          }
+        });
+      }
+    });
+    
+    // ======= البحث في القايمة بالأرقام (نسخة نهائية) =======
+    document.addEventListener("DOMContentLoaded", function(){
+      const menuSearchBtn = document.getElementById("menuSearchBtn");
+      const menuSearch = document.getElementById("menuSearch");
+      if(menuSearchBtn && menuSearch){
+        menuSearchBtn.addEventListener("click", function(){
+          const val = parseInt(menuSearch.value.trim());
+          const links = document.querySelectorAll(".nav a[data-target]");
+          if(!isNaN(val) && val > 0 && val <= links.length){
+            links[val-1].click(); // فتح القسم مباشرة
+            menuSearch.value = "";
+          } else {
+            alert("رقم غير صحيح. اختر من 1 إلى " + links.length);
+          }
+        });
+      }
+    });
+    
+    // ======= Flatpickr Date Picker Init =======
+    document.addEventListener("DOMContentLoaded", function(){
+      flatpickr(".datepicker", {
+        dateFormat: "Y-m-d",
+        altInput: true,
+        altFormat: "F j, Y",
+        allowInput: false
+      });
+    });
+    </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js">
+    // ======= المشاية العادية =======
+    (function(){
+      const durationSelect = document.getElementById('treadmillNormalDuration');
+      const priceInput = document.getElementById('treadmillNormalPrice');
+      if (durationSelect) {
+        durationSelect.addEventListener('change', ()=>{
+          const price = durationSelect.options[durationSelect.selectedIndex]?.dataset?.price;
+          if (price) priceInput.value = price;
+        });
+      }
+      const btn = document.getElementById('addTreadmillNormalBtn');
+      if (btn) btn.addEventListener('click', addTreadmillNormalRecord);
+
+      function addTreadmillNormalRecord(){
+        const name = document.getElementById('treadmillNormalName').value.trim();
+        const dateInput = document.getElementById('treadmillNormalDate').value;
+        const duration = document.getElementById('treadmillNormalDuration').value;
+        const price = parseFloat(document.getElementById('treadmillNormalPrice').value);
+
+        if(!name||!dateInput||!duration||!price){alert('من فضلك أدخل كل البيانات (الاسم، التاريخ، المدة، السعر).');return;}
+
+        const date=new Date(dateInput);
+        treadmillNormalRecords.push({date:date.toISOString(),name,duration:Number(duration),price:Number(price)});
+        save(LS_KEYS.treadmillNormal,treadmillNormalRecords);
+        renderTreadmillNormalTable();
+
+        document.getElementById('treadmillNormalName').value='';
+        document.getElementById('treadmillNormalDate').value='';
+        document.getElementById('treadmillNormalDuration').selectedIndex=0;
+        document.getElementById('treadmillNormalPrice').value='';
+      }
+
+      window.deleteTreadmillNormal = function(i){
+        if(!requirePassword('أدخل كلمة المرور لحذف هذا السجل:')) return;
+        if(!confirm('هل أنت متأكد من حذف هذا السجل؟'))return;
+        treadmillNormalRecords.splice(i,1);
+        save(LS_KEYS.treadmillNormal,treadmillNormalRecords);
+        renderTreadmillNormalTable();renderTreadmillNormalIncome();
+      }
+
+      window.renderTreadmillNormalTable = function(){
+        const tbody=document.querySelector('#treadmillNormalTable tbody'); if(!tbody) return;
+        tbody.innerHTML='';
+        treadmillNormalRecords.forEach((r,idx)=>{
+          const d=new Date(r.date),tr=document.createElement('tr');
+          tr.innerHTML = `<td>${d.toLocaleDateString('ar-EG')}</td><td>${r.name}</td><td>${r.duration} دقيقة</td><td>${r.price}</td>
+          <td><button class="table-btn danger" onclick="deleteTreadmillNormal(${idx})">🗑️ حذف</button></td>`;
+          tbody.appendChild(tr);
+        });
+      }
+    })();
+
+    // ======= الكونج فو =======
+    (function(){
+      const planSelect = document.getElementById('kungfuPlan');
+      const priceInput = document.getElementById('kungfuPrice');
+      if (planSelect){
+        planSelect.addEventListener('change',()=>{
+          const price = planSelect.options[planSelect.selectedIndex]?.dataset?.price;
+          if (price) priceInput.value = price;
+        });
+      }
+      const btn = document.getElementById('addKungfuBtn');
+      if (btn) btn.addEventListener('click', addKungfuRecord);
+
+      function addKungfuRecord(){
+        const name = document.getElementById('kungfuName').value.trim();
+        const dateInput = document.getElementById('kungfuDate').value;
+        const plan = document.getElementById('kungfuPlan').value;
+        const price = parseFloat(document.getElementById('kungfuPrice').value);
+
+        if(!name||!dateInput||!plan||!price){alert('أدخل الاسم، التاريخ، ونوع الحصة والسعر.');return;}
+
+        const date = new Date(dateInput);
+        const planLabel = plan==='single' ? 'حصة واحدة' : '12 حصة';
+        kungfuRecords.push({date:date.toISOString(),name,plan:planLabel,price:Number(price)});
+        save(LS_KEYS.kungfu,kungfuRecords);
+        renderKungfuTable();
+
+        document.getElementById('kungfuName').value='';
+        document.getElementById('kungfuDate').value='';
+        document.getElementById('kungfuPlan').selectedIndex=0;
+        document.getElementById('kungfuPrice').value='';
+      }
+
+      window.deleteKungfu = function(i){
+        if(!requirePassword('أدخل كلمة المرور لحذف هذا السجل:')) return;
+        if(!confirm('هل أنت متأكد من حذف هذا السجل؟'))return;
+        kungfuRecords.splice(i,1);
+        save(LS_KEYS.kungfu,kungfuRecords);
+        renderKungfuTable();renderKungfuIncome();
+      }
+
+      window.renderKungfuTable = function(){
+        const tbody=document.querySelector('#kungfuTable tbody'); if(!tbody) return;
+        tbody.innerHTML='';
+        kungfuRecords.forEach((r,idx)=>{
+          const d=new Date(r.date),tr=document.createElement('tr');
+          tr.innerHTML = `<td>${d.toLocaleDateString('ar-EG')}</td><td>${r.name}</td><td>${r.plan}</td><td>${r.price}</td>
+          <td><button class="table-btn danger" onclick="deleteKungfu(${idx})">🗑️ حذف</button></td>`;
+          tbody.appendChild(tr);
+        });
+      }
+    })();
+
+    // ======= البروتين =======
+    (function(){
+      const typeSelect = document.getElementById('proteinType');
+      const unitInput = document.getElementById('proteinUnitPrice');
+      const qtyInput = document.getElementById('proteinQty');
+      const totalInput = document.getElementById('proteinTotal');
+
+      function recalc(){
+        const qty = parseFloat(qtyInput.value||0);
+        const price = parseFloat(unitInput.value||0);
+        totalInput.value = (qty*price || 0);
+      }
+
+      if (typeSelect){
+        typeSelect.addEventListener('change',()=>{
+          const price = typeSelect.options[typeSelect.selectedIndex]?.dataset?.price;
+          if (price) unitInput.value = price;
+          recalc();
+        });
+      }
+      if (qtyInput){ qtyInput.addEventListener('input', recalc); }
+      if (unitInput){ unitInput.addEventListener('input', recalc); }
+
+      const btn = document.getElementById('addProteinBtn');
+      if (btn) btn.addEventListener('click', addProteinRecord);
+
+      function addProteinRecord(){
+        const dateInput = document.getElementById('proteinDate').value;
+        const type = document.getElementById('proteinType').value;
+        const qty = parseFloat(document.getElementById('proteinQty').value);
+        const unitPrice = parseFloat(document.getElementById('proteinUnitPrice').value);
+        const total = parseFloat(document.getElementById('proteinTotal').value);
+
+        if(!dateInput||!type||!qty||!unitPrice){alert('أدخل التاريخ، النوع، الكمية، وسعر الوحدة.');return;}
+
+        const date=new Date(dateInput);
+        proteinRecords.push({date:date.toISOString(),type,qty:Number(qty),unitPrice:Number(unitPrice),total:Number(total)});
+        save(LS_KEYS.protein,proteinRecords);
+        renderProteinTable();
+
+        document.getElementById('proteinDate').value='';
+        document.getElementById('proteinType').selectedIndex=0;
+        document.getElementById('proteinQty').value='';
+        document.getElementById('proteinUnitPrice').value='';
+        document.getElementById('proteinTotal').value='';
+      }
+
+      window.deleteProtein = function(i){
+        if(!requirePassword('أدخل كلمة المرور لحذف هذا السجل:')) return;
+        if(!confirm('هل أنت متأكد من حذف هذا السجل؟'))return;
+        proteinRecords.splice(i,1);
+        save(LS_KEYS.protein,proteinRecords);
+        renderProteinTable();renderProteinIncome();
+      }
+
+      window.renderProteinTable = function(){
+        const tbody=document.querySelector('#proteinTable tbody'); if(!tbody) return;
+        tbody.innerHTML='';
+        proteinRecords.forEach((r,idx)=>{
+          const d=new Date(r.date),tr=document.createElement('tr');
+          tr.innerHTML = `<td>${d.toLocaleDateString('ar-EG')}</td><td>${r.type}</td><td>${r.qty}</td><td>${r.unitPrice}</td><td>${r.total}</td>
+          <td><button class="table-btn danger" onclick="deleteProtein(${idx})">🗑️ حذف</button></td>`;
+          tbody.appendChild(tr);
+        });
+      }
+    })();
+
+    // ======= دخل إضافي (المشاية العادية / الكونج فو / البروتين) =======
+    function buildTreadmillNormalIncomeGrouped(){
+      const g={};treadmillNormalRecords.forEach(r=>{const d=new Date(r.date).toLocaleDateString('ar-EG');if(!g[d])g[d]={count:0,sum:0};g[d].count++;g[d].sum+=(+r.price||0)});return g;
+    }
+    function renderTreadmillNormalIncome(){
+      const tbody=document.querySelector('#treadmillNormalIncomeTable tbody'); if(!tbody) return; tbody.innerHTML=''; let total=0;
+      const g=buildTreadmillNormalIncomeGrouped();
+      sortDateKeys(Object.keys(g)).forEach(date=>{const tr=document.createElement('tr'); tr.innerHTML=`<td>${date}</td><td>${g[date].count}</td><td>${g[date].sum}</td>`; tbody.appendChild(tr); total+=g[date].sum;});
+      const totalEl = document.getElementById('totalTreadmillNormalIncome'); if (totalEl) totalEl.textContent=total;
+    }
+
+    function buildKungfuIncomeGrouped(){
+      const g={};kungfuRecords.forEach(r=>{const d=new Date(r.date).toLocaleDateString('ar-EG');if(!g[d])g[d]={count:0,sum:0};g[d].count++;g[d].sum+=(+r.price||0)});return g;
+    }
+    function renderKungfuIncome(){
+      const tbody=document.querySelector('#kungfuIncomeTable tbody'); if(!tbody) return; tbody.innerHTML=''; let total=0;
+      const g=buildKungfuIncomeGrouped();
+      sortDateKeys(Object.keys(g)).forEach(date=>{const tr=document.createElement('tr'); tr.innerHTML=`<td>${date}</td><td>${g[date].count}</td><td>${g[date].sum}</td>`; tbody.appendChild(tr); total+=g[date].sum;});
+      const totalEl = document.getElementById('totalKungfuIncome'); if (totalEl) totalEl.textContent=total;
+    }
+
+    function buildProteinIncomeGrouped(){
+      const g={};proteinRecords.forEach(r=>{const d=new Date(r.date).toLocaleDateString('ar-EG');if(!g[d])g[d]={count:0,sum:0};g[d].count++;g[d].sum+=(+r.total||0)});return g;
+    }
+    function renderProteinIncome(){
+      const tbody=document.querySelector('#proteinIncomeTable tbody'); if(!tbody) return; tbody.innerHTML=''; let total=0;
+      const g=buildProteinIncomeGrouped();
+      sortDateKeys(Object.keys(g)).forEach(date=>{const tr=document.createElement('tr'); tr.innerHTML=`<td>${date}</td><td>${g[date].count}</td><td>${g[date].sum}</td>`; tbody.appendChild(tr); total+=g[date].sum;});
+      const totalEl = document.getElementById('totalProteinIncome'); if (totalEl) totalEl.textContent=total;
+    }
+
+    // دمج ريندر الدخل اليومي لعرض الجداول الإضافية
+    (function(){
+      const originalRenderIncome = renderIncome;
+      renderIncome = function(){
+        originalRenderIncome();
+        renderTreadmillNormalIncome();
+        renderKungfuIncome();
+        renderProteinIncome();
+      }
+    })();
+
+    // ======= تصدير (PDF/Excel) للجداول الجديدة =======
+    function tableToWorkbook(tableId, sheetName){
+      const table = document.getElementById(tableId);
+      const wb = XLSX.utils.book_new();
+      const ws = XLSX.utils.table_to_sheet(table);
+      XLSX.utils.book_append_sheet(wb, ws, sheetName);
+      return wb;
+    }
+    function downloadWorkbook(wb, filename){
+      XLSX.writeFile(wb, filename);
+    }
+
+    function exportTreadmillNormalIncomeExcel(){ const wb = tableToWorkbook('treadmillNormalIncomeTable','TreadmillNormalIncome'); downloadWorkbook(wb,'treadmill_normal_income.xlsx'); }
+    function exportKungfuIncomeExcel(){ const wb = tableToWorkbook('kungfuIncomeTable','KungfuIncome'); downloadWorkbook(wb,'kungfu_income.xlsx'); }
+    function exportProteinIncomeExcel(){ const wb = tableToWorkbook('proteinIncomeTable','ProteinIncome'); downloadWorkbook(wb,'protein_income.xlsx'); }
+
+    function exportTreadmillNormalIncomePDF(){
+      const { jsPDF } = window.jspdf; const doc = new jsPDF(); doc.text("دخل المشاية العادية", 10, 10);
+      doc.autoTable && doc.autoTable({ html: '#treadmillNormalIncomeTable' }); doc.save('treadmill_normal_income.pdf');
+    }
+    function exportKungfuIncomePDF(){
+      const { jsPDF } = window.jspdf; const doc = new jsPDF(); doc.text("دخل الكونج فو", 10, 10);
+      doc.autoTable && doc.autoTable({ html: '#kungfuIncomeTable' }); doc.save('kungfu_income.pdf');
+    }
+    function exportProteinIncomePDF(){
+      const { jsPDF } = window.jspdf; const doc = new jsPDF(); doc.text("دخل البروتين", 10, 10);
+      doc.autoTable && doc.autoTable({ html: '#proteinIncomeTable' }); doc.save('protein_income.pdf');
+    }
+
+    // تهيئة الجداول الجديدة
+    renderTreadmillNormalTable();renderKungfuTable();renderProteinTable();
+
+  </script>
+<link href="icon-192.png" rel="icon" type="image/png"/>
+<link href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" rel="stylesheet"/><script src="https://cdn.jsdelivr.net/npm/flatpickr"></script></head>
+<body>
+<!-- Login Gate -->
+<div class="login-overlay" id="loginOverlay">
+<div class="login-card">
+<h3><i class="fa fa-lock"></i> قفل الدخول</h3>
+<p>من فضلك أدخل كلمة المرور للمتابعة.</p>
+<input id="loginPassword" inputmode="numeric" placeholder="أدخل كلمة المرور" type="password"/>
+<div class="login-actions">
+<button id="loginBtn">دخول</button>
+</div>
+<div class="hint">تلميح: اطلب كلمة المرور من المدير.</div>
+</div>
+</div>
+<div class="app" id="appRoot" style="visibility:hidden">
+<aside class="sidebar">
+
+<nav class="nav">
+<a class="active" data-target="addPlayer" href="#">1- تسجيل لاعب جديد</a>
+<a data-target="playersList" href="#">2- قائمة اللاعبين</a>
+<a data-target="dailyRegister" href="#">3- تسجيل يومي</a>
+<a data-target="treadmill" href="#">4- المشاية</a>
+<a data-target="treadmillNormal" href="#">5- المشاية العادية</a>
+<a data-target="kungfu" href="#">6- الكونج فو</a>
+<a data-target="protein" href="#">7- البروتين</a>
+<a data-target="dailyIncome" href="#">8- الدخل اليومي</a>
+</nav>
+</aside>
+<main class="content">
+<section class="section active" id="addPlayer">
+<h1><span class="bullet"></span> تسجيل لاعب جديد</h1>
+<div class="row">
+<input id="playerId" placeholder="ID اللاعب" type="text"/>
+<input id="playerName" placeholder="اسم اللاعب" type="text"/>
+<select id="playerPackage">
+<option disabled="" selected="" value="">قيمة الاشتراك</option>
+<option data-sessions="15" value="200">15 حصة – 200 جنيه</option>
+<option data-sessions="20" value="250">20 حصة – 250 جنيه</option>
+<option data-sessions="25" value="300">25 حصة – 300 جنيه</option>
+<option data-sessions="30" value="350">30 حصة – 350 جنيه</option>
+</select>
+<input id="startDate" placeholder="تاريخ بداية الاشتراك" type="date"/>
+</div>
+<div class="toolbar">
+<button id="addPlayerBtn"><i class="fa fa-plus"></i> إضافة</button>
+<div class="stats"><div class="stat"><b>عدد اللاعبين:</b> <span id="countPlayers">0</span></div></div>
+</div>
+<div class="table-wrapper">
+<table id="playersTable">
+<thead><tr><th>ID</th><th>الاسم</th><th>الباقة</th><th>الاشتراك</th><th>يبدأ في</th><th>ينتهي في</th><th>تحكم</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<div class="toolbar">
+<button class="secondary" onclick="exportPlayersPDF()">📄 تصدير PDF</button>
+<button class="secondary" onclick="exportPlayersExcel()">📊 تصدير Excel</button>
+</div>
+<div class="hint">سيتم احتساب الاشتراك كدخل في تاريخ بداية الاشتراك تلقائيًا ضمن الدخل اليومي.</div>
+</section>
+<section class="section" id="playersList">
+<h1><span class="bullet"></span> قائمة اللاعبين</h1>
+<div class="row"><input id="searchPlayer" placeholder="بحث باسم أو ID" type="text"/></div>
+<div class="table-wrapper">
+<table id="listTable">
+<thead><tr><th>ID</th><th>الاسم</th><th>الباقة</th><th>الاشتراك</th><th>يبدأ في</th><th>ينتهي في</th><th>تحكم</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<div class="toolbar">
+<button class="secondary" onclick="exportPlayersPDF()">📄 تصدير PDF</button>
+<button class="secondary" onclick="exportPlayersExcel()">📊 تصدير Excel</button>
+</div>
+</section>
+<section class="section" id="dailyRegister">
+<h1><span class="bullet"></span> تسجيل يومي</h1>
+<div class="row"><input id="dailyName" placeholder="اسم اللاعب" type="text"/><input id="dailyDate" placeholder="التاريخ" type="date"/></div>
+<div class="toolbar"><button id="addDailyBtn"><i class="fa fa-check"></i> تسجيل</button></div>
+<div class="table-wrapper">
+<table id="dailyTable">
+<thead><tr><th>التاريخ</th><th>الاسم</th><th>المبلغ</th><th>تحكم</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<div class="toolbar">
+<button class="secondary" onclick="exportDailyPDF()">📄 تصدير PDF</button>
+<button class="secondary" onclick="exportDailyExcel()">📊 تصدير Excel</button>
+</div>
+<div class="hint">المبلغ للتسجيل اليومي ثابت حاليًا على 20 جنيه. اختر التاريخ يدويًا.</div>
+</section>
+<section class="section" id="treadmill">
+<h1><span class="bullet"></span> المشاية</h1>
+<div class="row">
+<input id="treadmillName" placeholder="اسم العميل" type="text"/>
+<input id="treadmillDate" placeholder="التاريخ" type="date"/>
+<select id="treadmillDuration">
+<option disabled="" selected="" value="">اختر المدة</option>
+<option data-price="25" value="15">15 دقيقة - 25 جنيه</option>
+<option data-price="50" value="30">30 دقيقة - 50 جنيه</option>
+<option data-price="75" value="45">45 دقيقة - 75 جنيه</option>
+<option data-price="100" value="60">60 دقيقة - 100 جنيه</option>
+</select>
+<input id="treadmillPrice" min="0" placeholder="السعر (يُملأ تلقائيًا)" type="number"/>
+</div>
+<div class="toolbar"><button id="addTreadmillBtn"><i class="fa fa-plus"></i> إضافة سجل</button></div>
+<div class="table-wrapper">
+<table id="treadmillTable">
+<thead><tr><th>التاريخ</th><th>الاسم</th><th>المدة</th><th>السعر</th><th>تحكم</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<div class="hint">اختر التاريخ يدويًا. يتم تعبئة السعر تلقائيًا بناءً على المدة، ويمكن تعديله قبل الحفظ.</div>
+</section>
+<section class="section" id="dailyIncome">
+<h1><span class="bullet"></span> الدخل اليومي (يشمل التسجيل اليومي + الاشتراكات)</h1>
+<div class="table-wrapper">
+<table id="incomeTable">
+<thead><tr><th>التاريخ</th><th>عدد العمليات</th><th>الإجمالي</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<h2>الإجمالي الكلي: <span id="totalIncome">0</span> جنيه</h2>
+<div class="toolbar">
+<button class="secondary" onclick="exportIncomePDF()">📄 تصدير PDF</button>
+<button class="secondary" onclick="exportIncomeExcel()">📊 تصدير Excel</button>
+</div>
+<h1 style="margin-top:24px;"><span class="bullet"></span> دخل المشاية (يومي)</h1>
+<div class="table-wrapper">
+<table id="treadmillIncomeTable">
+<thead><tr><th>التاريخ</th><th>عدد العمليات</th><th>الإجمالي</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<h2>إجمالي دخل المشاية: <span id="totalTreadmillIncome">0</span> جنيه</h2>
+<div class="toolbar">
+<button class="secondary" onclick="exportTreadmillIncomePDF()">📄 تصدير PDF</button>
+<button class="secondary" onclick="exportTreadmillIncomeExcel()">📊 تصدير Excel</button>
+</div>
+<h1 style="margin-top:24px;"><span class="bullet"></span> دخل المشاية العادية (يومي)</h1>
+<div class="table-wrapper">
+<table id="treadmillNormalIncomeTable">
+<thead><tr><th>التاريخ</th><th>عدد العمليات</th><th>الإجمالي</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<h2>إجمالي دخل المشاية العادية: <span id="totalTreadmillNormalIncome">0</span> جنيه</h2>
+<div class="toolbar">
+<button class="secondary" onclick="exportTreadmillNormalIncomePDF()">📄 تصدير PDF</button>
+<button class="secondary" onclick="exportTreadmillNormalIncomeExcel()">📊 تصدير Excel</button>
+</div>
+<h1 style="margin-top:24px;"><span class="bullet"></span> دخل الكونج فو (يومي)</h1>
+<div class="table-wrapper">
+<table id="kungfuIncomeTable">
+<thead><tr><th>التاريخ</th><th>عدد العمليات</th><th>الإجمالي</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<h2>إجمالي دخل الكونج فو: <span id="totalKungfuIncome">0</span> جنيه</h2>
+<div class="toolbar">
+<button class="secondary" onclick="exportKungfuIncomePDF()">📄 تصدير PDF</button>
+<button class="secondary" onclick="exportKungfuIncomeExcel()">📊 تصدير Excel</button>
+</div>
+<h1 style="margin-top:24px;"><span class="bullet"></span> دخل البروتين (يومي)</h1>
+<div class="table-wrapper">
+<table id="proteinIncomeTable">
+<thead><tr><th>التاريخ</th><th>عدد العمليات</th><th>الإجمالي</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<h2>إجمالي دخل البروتين: <span id="totalProteinIncome">0</span> جنيه</h2>
+<div class="toolbar">
+<button class="secondary" onclick="exportProteinIncomePDF()">📄 تصدير PDF</button>
+<button class="secondary" onclick="exportProteinIncomeExcel()">📊 تصدير Excel</button>
+</div>
+</section>
+<section class="section" id="treadmillNormal">
+<h1><span class="bullet"></span> المشاية العادية</h1>
+<div class="row">
+<input id="treadmillNormalName" placeholder="اسم العميل" type="text"/>
+<input id="treadmillNormalDate" placeholder="التاريخ" required="" type="date"/>
+<select id="treadmillNormalDuration">
+<option disabled="" selected="" value="">اختر المدة</option>
+<option data-price="15" value="15">15 دقيقة - 15 جنيه</option>
+<option data-price="20" value="20">20 دقيقة - 20 جنيه</option>
+<option data-price="30" value="30">30 دقيقة - 30 جنيه</option>
+<option data-price="60" value="60">60 دقيقة - 60 جنيه</option>
+</select>
+<input id="treadmillNormalPrice" min="0" placeholder="السعر (يُملأ تلقائيًا)" type="number"/>
+</div>
+<div class="toolbar"><button id="addTreadmillNormalBtn"><i class="fa fa-plus"></i> إضافة سجل</button></div>
+<div class="table-wrapper">
+<table id="treadmillNormalTable">
+<thead><tr><th>التاريخ</th><th>الاسم</th><th>المدة</th><th>السعر</th><th>تحكم</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<div class="hint">التاريخ إجباري. السعر يتحدد تلقائيًا حسب المدة ويمكن تعديله قبل الحفظ.</div>
+</section>
+<section class="section" id="kungfu">
+<h1><span class="bullet"></span> الكونج فو</h1>
+<div class="row">
+<input id="kungfuName" placeholder="اسم اللاعب" type="text"/>
+<input id="kungfuDate" placeholder="التاريخ" required="" type="date"/>
+<select id="kungfuPlan">
+<option disabled="" selected="" value="">اختر نوع الحصة</option>
+<option data-price="30" value="single">حصة واحدة - 30 جنيه</option>
+<option data-price="300" value="pack12">12 حصة - 300 جنيه</option>
+</select>
+<input id="kungfuPrice" min="0" placeholder="السعر (يُملأ تلقائيًا)" type="number"/>
+</div>
+<div class="toolbar"><button id="addKungfuBtn"><i class="fa fa-plus"></i> إضافة</button></div>
+<div class="table-wrapper">
+<table id="kungfuTable">
+<thead><tr><th>التاريخ</th><th>الاسم</th><th>النوع</th><th>السعر</th><th>تحكم</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<div class="hint">التاريخ إجباري. يمكنك تعديل السعر قبل الحفظ.</div>
+</section>
+<section class="section" id="protein">
+<h1><span class="bullet"></span> البروتين</h1>
+<div class="row">
+<input id="proteinDate" placeholder="التاريخ" required="" type="date"/>
+<select id="proteinType">
+<option disabled="" selected="" value="">اختر النوع</option>
+<option data-price="50" value="بروتين ممتاز">بروتين ممتاز - 50 جنيه</option>
+<option data-price="40" value="بروتين وسط">بروتين وسط - 40 جنيه</option>
+<option data-price="25" value="كرياتين">كرياتين - 25 جنيه</option>
+</select>
+<input id="proteinQty" min="1" placeholder="الكمية" type="number"/>
+<input id="proteinUnitPrice" min="0" placeholder="سعر الوحدة (يُملأ تلقائيًا)" type="number"/>
+<input id="proteinTotal" min="0" placeholder="الإجمالي (يُحسب تلقائيًا)" readonly="" type="number"/>
+</div>
+<div class="toolbar"><button id="addProteinBtn"><i class="fa fa-plus"></i> إضافة</button></div>
+<div class="table-wrapper">
+<table id="proteinTable">
+<thead><tr><th>التاريخ</th><th>النوع</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th><th>تحكم</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<div class="hint">حدد النوع والكمية وسيتم حساب الإجمالي تلقائيًا.</div>
+</section>
+<div class="footer">يعمل أوفلاين ويمكن تثبيته كتطبيق من خلال "إضافة إلى الشاشة الرئيسية".</div>
+</main>
+</div>
+<script>
+    // ======= إعدادات الحماية =======
+    const APP_PASSWORD_LOGIN = "1234"; // كلمة المرور للدخول
+    const APP_PASSWORD_DELETE = "6134"; // كلمة المرور للحذف
+    const AUTH_KEY = "victoria_auth";
+
+    function checkPassword(pass) {
+      return String(pass) === APP_PASSWORD_LOGIN;
+      return String(pass) === APP_PASSWORD;
+    }
+
+    function requirePassword(message="أدخل كلمة المرور للتأكيد:") {
+      const p = prompt(message);
+      if (String(p) !== APP_PASSWORD_DELETE) {
+        alert("كلمة المرور غير صحيحة.");
+        return false;
+      }
+      return true;
+    }
+
+    // شاشة الدخول
+    const loginOverlay = document.getElementById('loginOverlay');
+    const appRoot = document.getElementById('appRoot');
+    const loginBtn = document.getElementById('loginBtn');
+    const loginPassword = document.getElementById('loginPassword');
+
+    function unlockApp() {
+      if (checkPassword(loginPassword.value)) {
+        
+        loginOverlay.style.display = "none";
+        appRoot.style.visibility = "visible";
+      } else {
+        alert("كلمة المرور غير صحيحة.");
+      }
+    }
+
+    loginBtn.addEventListener('click', unlockApp);
+    loginPassword.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') unlockApp(); });
+
+    // في حالة سبق الدخول
+    
+
+    // ======= البيانات والتخزين =======
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => { try { navigator.serviceWorker.register('sw.js'); } catch(e) {} });
+    }
+    const LS_KEYS={players:'victoria_players',daily:'victoria_daily',treadmill:'victoria_treadmill',treadmillNormal:'victoria_treadmill_normal',kungfu:'victoria_kungfu',protein:'victoria_protein'};
+    const save=(k,d)=>localStorage.setItem(k,JSON.stringify(d));
+    const load=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
+    let players=load(LS_KEYS.players,[]),dailyPayments=load(LS_KEYS.daily,[]),treadmillRecords=load(LS_KEYS.treadmill,[]),treadmillNormalRecords=load(LS_KEYS.treadmillNormal,[]),kungfuRecords=load(LS_KEYS.kungfu,[]),proteinRecords=load(LS_KEYS.protein,[]);
+
+    // ======= التنقل بين الأقسام =======
+    document.querySelectorAll('.nav a[data-target]').forEach(link=>{
+      link.addEventListener('click',e=>{
+        e.preventDefault();const t=link.getAttribute('data-target');
+        document.querySelectorAll('.nav a[data-target]').forEach(a=>a.classList.remove('active'));link.classList.add('active');
+        document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(t).classList.add('active');
+        if(t==='playersList') renderPlayersList();
+        if(t==='dailyIncome'){renderIncome();renderTreadmillIncome();}
+        if(t==='treadmill') renderTreadmillTable();
+        if(t==='treadmillNormal') renderTreadmillNormalTable();
+        if(t==='kungfu') renderKungfuTable();
+        if(t==='protein') renderProteinTable();
+      });
+    });
+
+    // ======= اللاعبين =======
+    document.getElementById('addPlayerBtn').addEventListener('click',addPlayer);
+    function addPlayer(){
+      const id=document.getElementById('playerId').value.trim();
+      const name=document.getElementById('playerName').value.trim();
+      const packageSelect=document.getElementById('playerPackage');
+      const amount=parseFloat(packageSelect.value);
+      const sessions=packageSelect.options[packageSelect.selectedIndex]?.dataset?.sessions;
+      const start=document.getElementById('startDate').value;
+
+      if(!id||!name||!amount||!start||!sessions){alert('من فضلك أدخل كل البيانات.');return;}
+      // لا نستخدم تاريخ الجهاز. نعتمد على المدخل فقط.
+      const startDate=new Date(start);
+      const endDate=new Date(startDate);endDate.setDate(endDate.getDate()+30);
+
+      players.push({id,name,sessions,amount,startDate:startDate.toISOString(),endDate:endDate.toISOString()});
+      save(LS_KEYS.players,players);renderPlayersTable();
+
+      // تفريغ الحقول بدون أي تعبئة تلقائية
+      document.getElementById('playerId').value='';
+      document.getElementById('playerName').value='';
+      document.getElementById('startDate').value='';
+      packageSelect.selectedIndex=0;
+    }
+
+    function renderPlayersTable(){
+      const tbody=document.querySelector('#playersTable tbody');tbody.innerHTML='';
+      players.forEach(p=>{
+        const sd=new Date(p.startDate),ed=new Date(p.endDate);
+        const tr=document.createElement('tr');
+        tr.innerHTML=`<td>${p.id}</td><td>${p.name}</td><td>${p.sessions} حصة</td><td>${p.amount}</td>
+        <td>${sd.toLocaleDateString('ar-EG')}</td><td>${ed.toLocaleDateString('ar-EG')}</td>
+        <td>
+          <button class="table-btn" onclick="editPlayer('${p.id}')">✏️ تعديل</button>
+          <button class="table-btn danger" onclick="deletePlayer('${p.id}')">🗑️ حذف</button>
+        </td>`;
+        tbody.appendChild(tr);
+      });
+      document.getElementById('countPlayers').textContent=players.length;
+    }
+
+    document.getElementById('searchPlayer').addEventListener('input',searchPlayerFunc);
+    function renderPlayersList(){
+      const tbody=document.querySelector('#listTable tbody');tbody.innerHTML='';
+      players.forEach(p=>{
+        const sd=new Date(p.startDate),ed=new Date(p.endDate);
+        const tr=document.createElement('tr');
+        tr.innerHTML=`<td>${p.id}</td><td>${p.name}</td><td>${p.sessions} حصة</td><td>${p.amount}</td>
+        <td>${sd.toLocaleDateString('ar-EG')}</td><td>${ed.toLocaleDateString('ar-EG')}</td>
+        <td>
+          <button class="table-btn" onclick="editPlayer('${p.id}')">✏️ تعديل</button>
+          <button class="table-btn danger" onclick="deletePlayer('${p.id}')">🗑️ حذف</button>
+        </td>`;
+        tbody.appendChild(tr);
+      });
+    }
+    function searchPlayerFunc(){const q=document.getElementById('searchPlayer').value.toLowerCase();document.querySelectorAll('#listTable tbody tr').forEach(r=>{r.style.display=r.innerText.toLowerCase().includes(q)?'':''})}
+
+    function deletePlayer(id){
+      if(!requirePassword('أدخل كلمة المرور لحذف اللاعب:')) return;
+      if(!confirm('هل أنت متأكد من الحذف؟')) return;
+      players=players.filter(p=>p.id!==id);
+      save(LS_KEYS.players,players);renderPlayersTable();renderPlayersList();renderIncome();
+    }
+
+    function editPlayer(id){
+      const player=players.find(p=>p.id===id);if(!player)return;
+      const newName=prompt("ادخل الاسم الجديد:",player.name);if(newName)player.name=newName;
+      const newAmount=prompt("ادخل سعر الباقة الجديد:",player.amount);if(newAmount)player.amount=newAmount;
+      save(LS_KEYS.players,players);renderPlayersTable();renderPlayersList();renderIncome();
+    }
+
+    // ======= التسجيل اليومي =======
+    document.getElementById('addDailyBtn').addEventListener('click',addDailyPayment);
+    function addDailyPayment(){
+      const name=document.getElementById('dailyName').value.trim();
+      const dateInput=document.getElementById('dailyDate').value;
+      if(!name||!dateInput){alert('أدخل الاسم والتاريخ.');return;}
+      const date=new Date(dateInput),amount=20;
+      dailyPayments.push({date:date.toISOString(),name,amount});save(LS_KEYS.daily,dailyPayments);renderDailyTable();
+      document.getElementById('dailyName').value='';document.getElementById('dailyDate').value='';
+    }
+
+    function deleteDaily(i){
+      if(!requirePassword('أدخل كلمة المرور لحذف هذا التسجيل:')) return;
+      if(!confirm('هل أنت متأكد من حذف هذا التسجيل؟'))return;
+      dailyPayments.splice(i,1);save(LS_KEYS.daily,dailyPayments);renderDailyTable();renderIncome();
+    }
+
+    function renderDailyTable(){
+      const tbody=document.querySelector('#dailyTable tbody');tbody.innerHTML='';
+      dailyPayments.forEach((p,idx)=>{
+        const d=new Date(p.date);const tr=document.createElement('tr');
+        tr.innerHTML=`<td>${d.toLocaleDateString('ar-EG')}</td><td>${p.name}</td><td>${p.amount}</td>
+        <td><button class="table-btn danger" onclick="deleteDaily(${idx})">🗑️ حذف</button></td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // ======= المشاية =======
+    const durationSelect=document.getElementById('treadmillDuration'),priceInput=document.getElementById('treadmillPrice');
+    if(durationSelect){durationSelect.addEventListener('change',()=>{const price=durationSelect.options[durationSelect.selectedIndex]?.dataset?.price;if(price)priceInput.value=price;});}
+    document.getElementById('addTreadmillBtn').addEventListener('click',addTreadmillRecord);
+    function addTreadmillRecord(){
+      const name=document.getElementById('treadmillName').value.trim();
+      const dateInput=document.getElementById('treadmillDate').value;
+      const duration=document.getElementById('treadmillDuration').value;
+      const price=parseFloat(document.getElementById('treadmillPrice').value);
+      if(!name||!dateInput||!duration||!price){alert('من فضلك أدخل كل البيانات (الاسم، التاريخ، المدة، السعر).');return;}
+      const date=new Date(dateInput);
+      treadmillRecords.push({date:date.toISOString(),name,duration:Number(duration),price:Number(price)});
+      save(LS_KEYS.treadmill,treadmillRecords);renderTreadmillTable();
+      document.getElementById('treadmillName').value='';document.getElementById('treadmillDate').value='';
+      document.getElementById('treadmillDuration').selectedIndex=0;document.getElementById('treadmillPrice').value='';
+    }
+
+    function deleteTreadmill(i){
+      if(!requirePassword('أدخل كلمة المرور لحذف هذا السجل:')) return;
+      if(!confirm('هل أنت متأكد من حذف هذا السجل؟'))return;
+      treadmillRecords.splice(i,1);save(LS_KEYS.treadmill,treadmillRecords);renderTreadmillTable();renderTreadmillIncome();
+    }
+
+    function renderTreadmillTable(){
+      const tbody=document.querySelector('#treadmillTable tbody');if(!tbody)return;tbody.innerHTML='';
+      treadmillRecords.forEach((r,idx)=>{
+        const d=new Date(r.date),tr=document.createElement('tr');
+        tr.innerHTML=`<td>${d.toLocaleDateString('ar-EG')}</td><td>${r.name}</td><td>${r.duration} دقيقة</td><td>${r.price}</td>
+        <td><button class="table-btn danger" onclick="deleteTreadmill(${idx})">🗑️ حذف</button></td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // ======= الدخل =======
+    function buildCombinedIncomeGrouped(){
+      const g={};dailyPayments.forEach(p=>{const d=new Date(p.date).toLocaleDateString('ar-EG');if(!g[d])g[d]={count:0,sum:0};g[d].count++;g[d].sum+=(+p.amount||0)});
+      players.forEach(p=>{const d=new Date(p.startDate).toLocaleDateString('ar-EG');if(!g[d])g[d]={count:0,sum:0};g[d].count++;g[d].sum+=(+p.amount||0)});return g;
+    }
+    function buildTreadmillIncomeGrouped(){
+      const g={};treadmillRecords.forEach(r=>{const d=new Date(r.date).toLocaleDateString('ar-EG');if(!g[d])g[d]={count:0,sum:0};g[d].count++;g[d].sum+=(+r.price||0)});return g;
+    }
+    function sortDateKeys(keys){return keys.sort((a,b)=>{const [da,ma,ya]=a.split('/').map(Number);const [db,mb,yb]=b.split('/').map(Number);return new Date(ya,ma-1,da)-new Date(yb,mb-1,db);});}
+    function renderIncome(){
+      const tbody=document.querySelector('#incomeTable tbody');tbody.innerHTML='';let total=0;const g=buildCombinedIncomeGrouped();
+      sortDateKeys(Object.keys(g)).forEach(date=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${date}</td><td>${g[date].count}</td><td>${g[date].sum}</td>`;tbody.appendChild(tr);total+=g[date].sum;});
+      document.getElementById('totalIncome').textContent=total;
+    }
+    function renderTreadmillIncome(){
+      const tbody=document.querySelector('#treadmillIncomeTable tbody');tbody.innerHTML='';let total=0;const g=buildTreadmillIncomeGrouped();
+      sortDateKeys(Object.keys(g)).forEach(date=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${date}</td><td>${g[date].count}</td><td>${g[date].sum}</td>`;tbody.appendChild(tr);total+=g[date].sum;});
+      document.getElementById('totalTreadmillIncome').textContent=total;
+    }
+
+    // ======= التهيئة الأولى =======
+    // لا نملأ التواريخ تلقائيًا — تظل الحقول فارغة حتى يختارها المستخدم بنفسه.
+    renderPlayersTable();renderDailyTable();renderTreadmillTable();
+  
+    // ======= المشاية العادية =======
+    (function(){
+      const durationSelect = document.getElementById('treadmillNormalDuration');
+      const priceInput = document.getElementById('treadmillNormalPrice');
+      if (durationSelect) {
+        durationSelect.addEventListener('change', ()=>{
+          const price = durationSelect.options[durationSelect.selectedIndex]?.dataset?.price;
+          if (price) priceInput.value = price;
+        });
+      }
+      const btn = document.getElementById('addTreadmillNormalBtn');
+      if (btn) btn.addEventListener('click', addTreadmillNormalRecord);
+
+      function addTreadmillNormalRecord(){
+        const name = document.getElementById('treadmillNormalName').value.trim();
+        const dateInput = document.getElementById('treadmillNormalDate').value;
+        const duration = document.getElementById('treadmillNormalDuration').value;
+        const price = parseFloat(document.getElementById('treadmillNormalPrice').value);
+
+        if(!name||!dateInput||!duration||!price){alert('من فضلك أدخل كل البيانات (الاسم، التاريخ، المدة، السعر).');return;}
+
+        const date=new Date(dateInput);
+        treadmillNormalRecords.push({date:date.toISOString(),name,duration:Number(duration),price:Number(price)});
+        save(LS_KEYS.treadmillNormal,treadmillNormalRecords);
+        renderTreadmillNormalTable();
+
+        document.getElementById('treadmillNormalName').value='';
+        document.getElementById('treadmillNormalDate').value='';
+        document.getElementById('treadmillNormalDuration').selectedIndex=0;
+        document.getElementById('treadmillNormalPrice').value='';
+      }
+
+      window.deleteTreadmillNormal = function(i){
+        if(!requirePassword('أدخل كلمة المرور لحذف هذا السجل:')) return;
+        if(!confirm('هل أنت متأكد من حذف هذا السجل؟'))return;
+        treadmillNormalRecords.splice(i,1);
+        save(LS_KEYS.treadmillNormal,treadmillNormalRecords);
+        renderTreadmillNormalTable();renderTreadmillNormalIncome();
+      }
+
+      window.renderTreadmillNormalTable = function(){
+        const tbody=document.querySelector('#treadmillNormalTable tbody'); if(!tbody) return;
+        tbody.innerHTML='';
+        treadmillNormalRecords.forEach((r,idx)=>{
+          const d=new Date(r.date),tr=document.createElement('tr');
+          tr.innerHTML = `<td>${d.toLocaleDateString('ar-EG')}</td><td>${r.name}</td><td>${r.duration} دقيقة</td><td>${r.price}</td>
+          <td><button class="table-btn danger" onclick="deleteTreadmillNormal(${idx})">🗑️ حذف</button></td>`;
+          tbody.appendChild(tr);
+        });
+      }
+    })();
+
+    // ======= الكونج فو =======
+    (function(){
+      const planSelect = document.getElementById('kungfuPlan');
+      const priceInput = document.getElementById('kungfuPrice');
+      if (planSelect){
+        planSelect.addEventListener('change',()=>{
+          const price = planSelect.options[planSelect.selectedIndex]?.dataset?.price;
+          if (price) priceInput.value = price;
+        });
+      }
+      const btn = document.getElementById('addKungfuBtn');
+      if (btn) btn.addEventListener('click', addKungfuRecord);
+
+      function addKungfuRecord(){
+        const name = document.getElementById('kungfuName').value.trim();
+        const dateInput = document.getElementById('kungfuDate').value;
+        const plan = document.getElementById('kungfuPlan').value;
+        const price = parseFloat(document.getElementById('kungfuPrice').value);
+
+        if(!name||!dateInput||!plan||!price){alert('أدخل الاسم، التاريخ، ونوع الحصة والسعر.');return;}
+
+        const date = new Date(dateInput);
+        const planLabel = plan==='single' ? 'حصة واحدة' : '12 حصة';
+        kungfuRecords.push({date:date.toISOString(),name,plan:planLabel,price:Number(price)});
+        save(LS_KEYS.kungfu,kungfuRecords);
+        renderKungfuTable();
+
+        document.getElementById('kungfuName').value='';
+        document.getElementById('kungfuDate').value='';
+        document.getElementById('kungfuPlan').selectedIndex=0;
+        document.getElementById('kungfuPrice').value='';
+      }
+
+      window.deleteKungfu = function(i){
+        if(!requirePassword('أدخل كلمة المرور لحذف هذا السجل:')) return;
+        if(!confirm('هل أنت متأكد من حذف هذا السجل؟'))return;
+        kungfuRecords.splice(i,1);
+        save(LS_KEYS.kungfu,kungfuRecords);
+        renderKungfuTable();renderKungfuIncome();
+      }
+
+      window.renderKungfuTable = function(){
+        const tbody=document.querySelector('#kungfuTable tbody'); if(!tbody) return;
+        tbody.innerHTML='';
+        kungfuRecords.forEach((r,idx)=>{
+          const d=new Date(r.date),tr=document.createElement('tr');
+          tr.innerHTML = `<td>${d.toLocaleDateString('ar-EG')}</td><td>${r.name}</td><td>${r.plan}</td><td>${r.price}</td>
+          <td><button class="table-btn danger" onclick="deleteKungfu(${idx})">🗑️ حذف</button></td>`;
+          tbody.appendChild(tr);
+        });
+      }
+    })();
+
+    // ======= البروتين =======
+    (function(){
+      const typeSelect = document.getElementById('proteinType');
+      const unitInput = document.getElementById('proteinUnitPrice');
+      const qtyInput = document.getElementById('proteinQty');
+      const totalInput = document.getElementById('proteinTotal');
+
+      function recalc(){
+        const qty = parseFloat(qtyInput.value||0);
+        const price = parseFloat(unitInput.value||0);
+        totalInput.value = (qty*price || 0);
+      }
+
+      if (typeSelect){
+        typeSelect.addEventListener('change',()=>{
+          const price = typeSelect.options[typeSelect.selectedIndex]?.dataset?.price;
+          if (price) unitInput.value = price;
+          recalc();
+        });
+      }
+      if (qtyInput){ qtyInput.addEventListener('input', recalc); }
+      if (unitInput){ unitInput.addEventListener('input', recalc); }
+
+      const btn = document.getElementById('addProteinBtn');
+      if (btn) btn.addEventListener('click', addProteinRecord);
+
+      function addProteinRecord(){
+        const dateInput = document.getElementById('proteinDate').value;
+        const type = document.getElementById('proteinType').value;
+        const qty = parseFloat(document.getElementById('proteinQty').value);
+        const unitPrice = parseFloat(document.getElementById('proteinUnitPrice').value);
+        const total = parseFloat(document.getElementById('proteinTotal').value);
+
+        if(!dateInput||!type||!qty||!unitPrice){alert('أدخل التاريخ، النوع، الكمية، وسعر الوحدة.');return;}
+
+        const date=new Date(dateInput);
+        proteinRecords.push({date:date.toISOString(),type,qty:Number(qty),unitPrice:Number(unitPrice),total:Number(total)});
+        save(LS_KEYS.protein,proteinRecords);
+        renderProteinTable();
+
+        document.getElementById('proteinDate').value='';
+        document.getElementById('proteinType').selectedIndex=0;
+        document.getElementById('proteinQty').value='';
+        document.getElementById('proteinUnitPrice').value='';
+        document.getElementById('proteinTotal').value='';
+      }
+
+      window.deleteProtein = function(i){
+        if(!requirePassword('أدخل كلمة المرور لحذف هذا السجل:')) return;
+        if(!confirm('هل أنت متأكد من حذف هذا السجل؟'))return;
+        proteinRecords.splice(i,1);
+        save(LS_KEYS.protein,proteinRecords);
+        renderProteinTable();renderProteinIncome();
+      }
+
+      window.renderProteinTable = function(){
+        const tbody=document.querySelector('#proteinTable tbody'); if(!tbody) return;
+        tbody.innerHTML='';
+        proteinRecords.forEach((r,idx)=>{
+          const d=new Date(r.date),tr=document.createElement('tr');
+          tr.innerHTML = `<td>${d.toLocaleDateString('ar-EG')}</td><td>${r.type}</td><td>${r.qty}</td><td>${r.unitPrice}</td><td>${r.total}</td>
+          <td><button class="table-btn danger" onclick="deleteProtein(${idx})">🗑️ حذف</button></td>`;
+          tbody.appendChild(tr);
+        });
+      }
+    })();
+
+    // ======= دخل إضافي (المشاية العادية / الكونج فو / البروتين) =======
+    function buildTreadmillNormalIncomeGrouped(){
+      const g={};treadmillNormalRecords.forEach(r=>{const d=new Date(r.date).toLocaleDateString('ar-EG');if(!g[d])g[d]={count:0,sum:0};g[d].count++;g[d].sum+=(+r.price||0)});return g;
+    }
+    function renderTreadmillNormalIncome(){
+      const tbody=document.querySelector('#treadmillNormalIncomeTable tbody'); if(!tbody) return; tbody.innerHTML=''; let total=0;
+      const g=buildTreadmillNormalIncomeGrouped();
+      sortDateKeys(Object.keys(g)).forEach(date=>{const tr=document.createElement('tr'); tr.innerHTML=`<td>${date}</td><td>${g[date].count}</td><td>${g[date].sum}</td>`; tbody.appendChild(tr); total+=g[date].sum;});
+      const totalEl = document.getElementById('totalTreadmillNormalIncome'); if (totalEl) totalEl.textContent=total;
+    }
+
+    function buildKungfuIncomeGrouped(){
+      const g={};kungfuRecords.forEach(r=>{const d=new Date(r.date).toLocaleDateString('ar-EG');if(!g[d])g[d]={count:0,sum:0};g[d].count++;g[d].sum+=(+r.price||0)});return g;
+    }
+    function renderKungfuIncome(){
+      const tbody=document.querySelector('#kungfuIncomeTable tbody'); if(!tbody) return; tbody.innerHTML=''; let total=0;
+      const g=buildKungfuIncomeGrouped();
+      sortDateKeys(Object.keys(g)).forEach(date=>{const tr=document.createElement('tr'); tr.innerHTML=`<td>${date}</td><td>${g[date].count}</td><td>${g[date].sum}</td>`; tbody.appendChild(tr); total+=g[date].sum;});
+      const totalEl = document.getElementById('totalKungfuIncome'); if (totalEl) totalEl.textContent=total;
+    }
+
+    function buildProteinIncomeGrouped(){
+      const g={};proteinRecords.forEach(r=>{const d=new Date(r.date).toLocaleDateString('ar-EG');if(!g[d])g[d]={count:0,sum:0};g[d].count++;g[d].sum+=(+r.total||0)});return g;
+    }
+    function renderProteinIncome(){
+      const tbody=document.querySelector('#proteinIncomeTable tbody'); if(!tbody) return; tbody.innerHTML=''; let total=0;
+      const g=buildProteinIncomeGrouped();
+      sortDateKeys(Object.keys(g)).forEach(date=>{const tr=document.createElement('tr'); tr.innerHTML=`<td>${date}</td><td>${g[date].count}</td><td>${g[date].sum}</td>`; tbody.appendChild(tr); total+=g[date].sum;});
+      const totalEl = document.getElementById('totalProteinIncome'); if (totalEl) totalEl.textContent=total;
+    }
+
+    // دمج ريندر الدخل اليومي لعرض الجداول الإضافية
+    (function(){
+      const originalRenderIncome = renderIncome;
+      renderIncome = function(){
+        originalRenderIncome();
+        renderTreadmillNormalIncome();
+        renderKungfuIncome();
+        renderProteinIncome();
+      }
+    })();
+
+    // ======= تصدير (PDF/Excel) للجداول الجديدة =======
+    function tableToWorkbook(tableId, sheetName){
+      const table = document.getElementById(tableId);
+      const wb = XLSX.utils.book_new();
+      const ws = XLSX.utils.table_to_sheet(table);
+      XLSX.utils.book_append_sheet(wb, ws, sheetName);
+      return wb;
+    }
+    function downloadWorkbook(wb, filename){
+      XLSX.writeFile(wb, filename);
+    }
+
+    function exportTreadmillNormalIncomeExcel(){ const wb = tableToWorkbook('treadmillNormalIncomeTable','TreadmillNormalIncome'); downloadWorkbook(wb,'treadmill_normal_income.xlsx'); }
+    function exportKungfuIncomeExcel(){ const wb = tableToWorkbook('kungfuIncomeTable','KungfuIncome'); downloadWorkbook(wb,'kungfu_income.xlsx'); }
+    function exportProteinIncomeExcel(){ const wb = tableToWorkbook('proteinIncomeTable','ProteinIncome'); downloadWorkbook(wb,'protein_income.xlsx'); }
+
+    function exportTreadmillNormalIncomePDF(){
+      const { jsPDF } = window.jspdf; const doc = new jsPDF(); doc.text("دخل المشاية العادية", 10, 10);
+      doc.autoTable && doc.autoTable({ html: '#treadmillNormalIncomeTable' }); doc.save('treadmill_normal_income.pdf');
+    }
+    function exportKungfuIncomePDF(){
+      const { jsPDF } = window.jspdf; const doc = new jsPDF(); doc.text("دخل الكونج فو", 10, 10);
+      doc.autoTable && doc.autoTable({ html: '#kungfuIncomeTable' }); doc.save('kungfu_income.pdf');
+    }
+    function exportProteinIncomePDF(){
+      const { jsPDF } = window.jspdf; const doc = new jsPDF(); doc.text("دخل البروتين", 10, 10);
+      doc.autoTable && doc.autoTable({ html: '#proteinIncomeTable' }); doc.save('protein_income.pdf');
+    }
+
+    // تهيئة الجداول الجديدة
+    renderTreadmillNormalTable();renderKungfuTable();renderProteinTable();
+
+  </script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const dateInputs = document.querySelectorAll('input[type="date"]');
+  const today = new Date().toISOString().split('T')[0];
+  dateInputs.forEach(input => {
+    if (!input.value) { // فقط لو الحقل فاضي
+      input.value = today;
+    }
+  });
+});
+</script>
+
+
+<!-- ====== Firebase (Cloud Sync) ====== -->
+<!-- 1) أضف إعدادات مشروعك من Firebase Console: Project Settings > Your Apps > Web app -->
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script>
+(function(){
+  // === ضع إعدادات مشروعك هنا ===
+  const firebaseConfig = {
+  apiKey: "AIzaSyDsUfTMqKIDdmo3a_eJFxfDtM4FBcM5_n8",
+  authDomain: "victoria-gym.firebaseapp.com",
+  projectId: "victoria-gym",
+  storageBucket: "victoria-gym.firebasestorage.app",
+  messagingSenderId: "342286292802",
+  appId: "1:342286292802:web:0d34d63caab8d16cce9adb",
+  measurementId: "G-EX1EFWCVY9"
+};
+    authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
+    projectId: "PASTE_PROJECT_ID"
+    // يمكنك إضافة باقي الحقول إن وجدت: storageBucket, messagingSenderId, appId, measurementId
+  };
+
+  try{
+    firebase.initializeApp(firebaseConfig);
+  }catch(e){ console.warn("Firebase init error (ignore if already initialized):", e); }
+  const db = firebase.firestore();
+  const COLLECTION = "victoria_app";
+  
+  // --- تغليف الدوال الأصلية للحفظ والتحميل ---
+  // نحافظ على السلوك الحالي (LocalStorage) + نكتب في Firestore لكي تتزامن بين الأجهزة
+  const originalSave = window.save;
+  const originalLoad = window.load;
+
+  // دالة مساعدة: إيجاد اسم المفتاح (players/daily/...) من قيمة LS_KEYS
+  function resolveKeyName(lsKey){
+    try{
+      for (const prop in LS_KEYS){
+        if (LS_KEYS[prop] === lsKey) return prop;
+      }
+    }catch(e){}
+    return lsKey;
+  }
+
+  // نعيد تعريف save بحيث تكتب محلي + كلاود
+  window.save = function(lsKey, dataArray){
+    try { originalSave(lsKey, dataArray); } catch(e){}
+    try {
+      const keyName = resolveKeyName(lsKey);
+      db.collection(COLLECTION).doc(keyName).set({
+        data: dataArray,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      }).catch(err=>console.warn("Cloud save failed:", err));
+    } catch(e){ console.warn("Cloud save wrapper error:", e); }
+  };
+
+  // مستمعين للتحديثات من Firestore (Realtime) لكل مجموعة
+  const keyToRefresh = {
+    players: function(){
+      try{
+        players = JSON.parse(localStorage.getItem(LS_KEYS.players)) || players;
+        renderPlayersTable(); renderPlayersList();
+      }catch(e){}
+    },
+    daily: function(){
+      try{
+        dailyPayments = JSON.parse(localStorage.getItem(LS_KEYS.daily)) || dailyPayments;
+        renderDailyTable(); renderIncome();
+      }catch(e){}
+    },
+    treadmill: function(){
+      try{
+        treadmillRecords = JSON.parse(localStorage.getItem(LS_KEYS.treadmill)) || treadmillRecords;
+        renderTreadmillTable(); renderTreadmillIncome();
+      }catch(e){}
+    },
+    treadmillNormal: function(){
+      try{
+        treadmillNormalRecords = JSON.parse(localStorage.getItem(LS_KEYS.treadmillNormal)) || treadmillNormalRecords;
+        renderTreadmillNormalTable(); renderTreadmillNormalIncome();
+      }catch(e){}
+    },
+    kungfu: function(){
+      try{
+        kungfuRecords = JSON.parse(localStorage.getItem(LS_KEYS.kungfu)) || kungfuRecords;
+        renderKungfuTable(); renderKungfuIncome();
+      }catch(e){}
+    },
+    protein: function(){
+      try{
+        proteinRecords = JSON.parse(localStorage.getItem(LS_KEYS.protein)) || proteinRecords;
+        renderProteinTable(); renderProteinIncome();
+      }catch(e){}
+    }
+  };
+
+  function attachListener(keyName){
+    try{
+      db.collection(COLLECTION).doc(keyName).onSnapshot(function(doc){
+        if(!doc.exists) return;
+        const arr = (doc.data() && doc.data().data) ? doc.data().data : [];
+        try { localStorage.setItem(LS_KEYS[keyName], JSON.stringify(arr)); } catch(e){}
+        try { keyToRefresh[keyName] && keyToRefresh[keyName](); } catch(e){}
+      }, function(err){
+        console.warn("Listener error for", keyName, err);
+      });
+    }catch(e){ console.warn("attachListener error:", e); }
+  }
+
+  // نركّب مستمع لكل الكيّات
+  ["players","daily","treadmill","treadmillNormal","kungfu","protein"].forEach(attachListener);
+
+  // (اختياري) محاولة تهيئة مستندات فارغة أول مرة اعتماداً على الكاش المحلي
+  setTimeout(function(){
+    try{
+      ["players","daily","treadmill","treadmillNormal","kungfu","protein"].forEach(function(k){
+        db.collection(COLLECTION).doc(k).get().then(function(snap){
+          if(!snap.exists){
+            const cached = JSON.parse(localStorage.getItem(LS_KEYS[k]||"")) || [];
+            db.collection(COLLECTION).doc(k).set({ data: cached, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+          }
+        });
+      });
+    }catch(e){}
+  }, 1500);
+})();
+</script>
+
+</body>
+</html>
